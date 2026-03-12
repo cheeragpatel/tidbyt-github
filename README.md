@@ -41,6 +41,27 @@ Use the helper script for common preview and deployment workflows:
 - `./run.sh -d DEVICE_ID -t TOKEN --loop 60` for continuous updates
 - Environment variables: `TIDBYT_DEVICE_ID`, `TIDBYT_API_TOKEN`
 
+## Docker
+
+Run as a container on any machine — no Pixlet install needed on the host.
+
+```sh
+# 1. Copy and fill in your credentials
+cp .env.example .env
+# Edit .env with your TIDBYT_DEVICE_ID and TIDBYT_API_TOKEN
+
+# 2. Build and run
+docker compose up -d
+
+# View logs
+docker compose logs -f
+
+# Stop
+docker compose down
+```
+
+You can get your device ID and API token from the Tidbyt mobile app under Settings → General → Get API key.
+
 ## How It Works
 
 The app fetches live operational data from the GitHub Status API at `githubstatus.com`. It maps the current overall status into clear visual colors:

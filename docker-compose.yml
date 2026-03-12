@@ -1,0 +1,9 @@
+services:
+  github-status:
+    build: .
+    container_name: tidbyt-github-status
+    restart: unless-stopped
+    environment:
+      - TIDBYT_DEVICE_ID=${TIDBYT_DEVICE_ID}
+      - TIDBYT_API_TOKEN=${TIDBYT_API_TOKEN}
+      - REFRESH_INTERVAL=${REFRESH_INTERVAL:-60}

@@ -60,11 +60,7 @@ def main(config):
     elif len(components) > 0:
         detail = build_marquee(join_messages(components), state["color"])
     else:
-        detail = render.Text(
-            content = state["label"],
-            font = FONT_DETAIL,
-            color = state["color"],
-        )
+        detail = build_marquee(state["label"], state["color"])
 
     return build_root(icon = state["icon"], detail = detail)
 
